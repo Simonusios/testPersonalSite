@@ -2,6 +2,18 @@
 
 const allSquares = document.querySelectorAll(".canvas");
 console.log(allSquares);
+
+
+var elementIndex = 0;
+var posArray = [
+  {x: 10, y: 20},
+  {x: 500, y: 10},
+  {x: 500, y: 110},
+  {x: 1000, y: 1000},
+  {x: 10, y: 10}
+];
+allSquares.forEach(square => {positionInit(square);});
+
 allSquares.forEach(square => {dragElement(square);});
 // (document.getElementById("mydiv"));
 
@@ -38,13 +50,11 @@ function dragElement(elmnt) {
     // calculate the new cursor position:
     position.x = mouseVector.x - e.clientX
     position.y = mouseVector.y - e.clientY
-    // pos1 = pos3 - e.clientX;
-    // pos2 = pos4 - e.clientY;
+
 
     mouseVector.x = e.clientX
     mouseVector.y = e.clientY
-    // pos3 = e.clientX;
-    // pos4 = e.clientY;
+
     // set the element's new position:
     elmnt.style.top = (elmnt.offsetTop - position.y) + "px";
     elmnt.style.left = (elmnt.offsetLeft - position.x) + "px";
@@ -56,4 +66,13 @@ function dragElement(elmnt) {
     document.onmouseup = null;
     document.onmousemove = null;
   }
+}
+
+
+function positionInit(elmnt) {
+  var position = posArray[elementIndex];
+  elmnt.style.top = (elmnt.offsetTop + position.y) + "px";
+  elmnt.style.left = (elmnt.offsetLeft + position.x) + "px";
+  elementIndex ++;
+  console.log(elmnt.offsetTop, elmnt.offsetLeft);
 }
